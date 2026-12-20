@@ -1,6 +1,6 @@
 # k-locale-fluent
 
-K1305 · 本地化资源解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1305 · 本地化资源解析 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Fluent 本地化模式变量插值器，展开 `{name}` 占位符并检测未闭合大括号或输出缓冲溢出。
 
@@ -11,7 +11,7 @@ Fluent 本地化模式变量插值器，展开 `{name}` 占位符并检测未闭
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import locale_fluent;`：
 
 ```sh
-k add kense-labs/k-locale-fluent --version "^0.1.0"
+k add kense-labs/k-locale-fluent --version "^0.1.1"
 k lock
 k audit
 ```
