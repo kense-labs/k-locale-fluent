@@ -1,7 +1,7 @@
 namespace locale_fluent;
 
 import std;
-import .internal.core;
+import .internal.locale_fluent_core;
 
 struct FluentResult {
     ok:             bool     = false,
@@ -27,7 +27,7 @@ fn format_pattern(tmpl: const u8[:], arg_val: const u8[:]) -> FluentResult {
     var i:    i64     = 0;
     while i < tmpl.len {
         if tmpl[i] == 123 {
-            let close = core::find_close_brace(tmpl, i + 1);
+            let close = locale_fluent_core::find_close_brace(tmpl, i + 1);
             if close < 0 {
                 return FluentResult { ok: false, rc: 2, .. };
             }
