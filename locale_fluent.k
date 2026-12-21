@@ -10,7 +10,7 @@ struct FluentResult {
     output:         u8[..63] = "",
 }
 
-fn fluent_diagnostic(rc: i64) -> const u8[:] {
+inline fn fluent_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_fluent_pattern"; }
     if rc == 2 { return "unclosed_placeholder"; }
@@ -18,14 +18,14 @@ fn fluent_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn format_pattern(tmpl: const u8[:], arg_val: const u8[:]) -> FluentResult {
+inline fn format_pattern(tmpl: const u8[:], arg_val: const u8[:]) -> FluentResult {
     if tmpl.len == 0 {
         return FluentResult { ok: false, rc: 1, .. };
     }
     var out:  u8[>..] = [];
     var reps: i64     = 0;
     var i:    i64     = 0;
-    while i < tmpl.len {
+    while i >= 0 && i < tmpl.len {
         if tmpl[i] == 123 {
             let close = locale_fluent_core::find_close_brace(tmpl, i + 1);
             if close < 0 {
